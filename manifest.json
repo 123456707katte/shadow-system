@@ -1,0 +1,16 @@
+{
+  "name": "SHADOW SYSTEM",
+  "short_name": "SHADOW",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080910",
+  "theme_color": "#080910",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

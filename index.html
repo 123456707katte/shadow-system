@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080910">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>SHADOW SYSTEM</title>
+<style>
+:root{--bg:#080910;--panel:#111321;--panel2:#171a2b;--line:#272b42;--text:#f4f4fb;--muted:#9298b2;--purple:#9b7bff;--cyan:#62d8ff;--gold:#e7bd65}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25204a 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px 18px 16px;max-width:760px;margin:auto} .eyebrow{font-size:11px;letter-spacing:3px;color:var(--purple);font-weight:800}
+h1{font-size:27px;letter-spacing:2px;margin:5px 0 2px} .sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:0 14px 100px}.hero{background:linear-gradient(135deg,#17152c,#111321 60%,#0d1926);border:1px solid #393052;border-radius:20px;padding:18px;margin:8px 0 18px;box-shadow:0 15px 40px #0007}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{border:1px solid #6b58a4;color:#c9baff;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800}
+.level{font-size:38px;font-weight:850;line-height:1.1;margin:8px 0}.muted{color:var(--muted)}.bar{height:8px;background:#292b40;border-radius:10px;overflow:hidden;margin:10px 0 5px}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:10px}
+section{margin:18px 0}.section-title{font-size:15px;letter-spacing:1px;font-weight:800;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.muscle{font-weight:750}.rank{font-size:22px;font-weight:850;color:#c4b1ff;margin:8px 0 2px}.small{font-size:11px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b0c15f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:none;border:0;color:var(--muted);padding:8px 10px;font-weight:700;font-size:11px;flex:1}
+nav button.active{color:var(--purple)}button,.action{cursor:pointer}
+.primary{border:0;background:linear-gradient(100deg,#8b6cf2,#4d9dd9);color:white;padding:12px 15px;border-radius:12px;font-weight:800;width:100%;margin-top:10px}
+input,select{width:100%;background:#0b0d17;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin:6px 0 12px;font:inherit}
+label{font-size:12px;color:var(--muted)}.hidden{display:none!important}.listitem{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.pill{font-size:11px;color:var(--cyan);font-weight:800}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR TRAINING SYSTEM</div><h1>SHADOW SYSTEM</h1><div class="sub">Entrena. Progresa. Asciende.</div></header>
+<main>
+<div id="home">
+<div class="hero">
+ <div class="row"><span class="eyebrow">PERFIL DE CAZADORA</span><span class="tag" id="accountRank">RANGO E</span></div>
+ <div class="level">NIVEL <span id="accountLevel">1</span></div>
+ <div class="row"><span class="small">EXPERIENCIA</span><span class="small" id="xpText">0 / 500 XP</span></div>
+ <div class="bar"><i id="xpBar"></i></div>
+ <div class="small">Tu rango de cuenta evoluciona con tu experiencia total.</div>
+</div>
+<section><div class="section-title">RANGOS MUSCULARES</div><div class="grid" id="muscleGrid"></div>
+<div class="notice">Los rangos musculares son independientes del rango de cazadora. La escala y los criterios de LiftOff se configurarán con precisión en una siguiente versión; estos valores son una maqueta editable, no una equivalencia oficial.</div></section>
+<section class="card"><div class="section-title">MISIÓN DE HOY</div><div class="row"><span>Registrar un entrenamiento</span><span class="pill">+100 XP</span></div><button class="primary" onclick="showTab('workout')">EMPEZAR ENTRENAMIENTO</button></section>
+</div>
+<div id="workout" class="hidden">
+<section class="card"><div class="section-title">REGISTRAR ENTRENAMIENTO</div>
+<label>Nombre del entrenamiento</label><input id="workoutName" placeholder="Ej. Pierna y glúteos">
+<label>Ejercicio</label><input id="exercise" placeholder="Ej. Hip thrust">
+<div class="grid"><div><label>Peso (kg)</label><input id="weight" type="number" min="0" step="0.5" placeholder="40"></div><div><label>Repeticiones</label><input id="reps" type="number" min="1" placeholder="10"></div></div>
+<button class="primary" onclick="saveWorkout()">GUARDAR SESIÓN · +100 XP</button></section>
+<section class="card"><div class="section-title">HISTORIAL</div><div id="history" class="muted small">Todavía no hay entrenamientos registrados.</div></section>
+</div>
+<div id="profile" class="hidden">
+<section class="card"><div class="section-title">PERFIL DE CAZADORA</div><label>Nombre de perfil</label><input id="playerName" placeholder="Cazadora"><button class="primary" onclick="saveName()">GUARDAR PERFIL</button><p class="notice">Los datos se guardan en este navegador y dispositivo. Para compartir la app, cada persona tendrá sus propios datos locales. Todavía no hay sincronización entre dispositivos.</p></section>
+</div>
+</main>
+<nav><button class="active" data-tab="home" onclick="showTab('home')">INICIO</button><button data-tab="workout" onclick="showTab('workout')">ENTRENAR</button><button data-tab="profile" onclick="showTab('profile')">PERFIL</button></nav>
+<script>
+const muscles=['Glúteos','Cuádriceps','Isquiotibiales','Gemelos','Espalda','Pecho','Hombros','Bíceps','Tríceps','Abdominales'];
+const ranks=['Madera 1','Madera 2','Madera 3','Madera 4','Madera 5','Bronce 1','Bronce 2','Bronce 3','Bronce 4','Bronce 5','Plata 1','Plata 2','Plata 3','Plata 4','Plata 5','Oro 1','Oro 2','Oro 3','Oro 4','Oro 5','Platino 1','Platino 2','Platino 3','Platino 4','Platino 5','Diamante 1','Diamante 2','Diamante 3','Diamante 4','Diamante 5','Campeón 1','Campeón 2','Campeón 3','Campeón 4','Campeón 5','Titán 1','Titán 2','Titán 3','Titán 4','Titán 5','Olímpico'];
+const accountRanks=[['E',0],['D',1000],['C',3000],['B',7000],['A',14000],['S',25000],['SS',40000]];
+let data=JSON.parse(localStorage.getItem('shadowData')||'{"xp":0,"level":1,"muscles":{},"history":[],"name":""}');
+function persist(){localStorage.setItem('shadowData',JSON.stringify(data));render()}
+function render(){
+ let rank='E';for(const [r,x] of accountRanks){if(data.xp>=x)rank=r}
+ let level=Math.floor(data.xp/500)+1, base=(level-1)*500, into=data.xp-base;
+ document.getElementById('accountRank').textContent='RANGO '+rank;document.getElementById('accountLevel').textContent=level;
+ document.getElementById('xpText').textContent=into+' / 500 XP';document.getElementById('xpBar').style.width=(into/5)+'%';
+ document.getElementById('muscleGrid').innerHTML=muscles.map(m=>`<div class="card"><div class="muscle">${m}</div><div class="rank">${data.muscles[m]||'Madera 1'}</div><div class="small">RANGO MUSCULAR</div></div>`).join('');
+ document.getElementById('history').innerHTML=data.history.length?data.history.slice().reverse().map(h=>`<div class="listitem"><span>${h.name} · ${h.exercise}</span><span>${h.weight} kg × ${h.reps}</span></div>`).join(''):'Todavía no hay entrenamientos registrados.';
+ document.getElementById('playerName').value=data.name||'';
+}
+function saveWorkout(){let name=document.getElementById('workoutName').value.trim()||'Entrenamiento';let exercise=document.getElementById('exercise').value.trim();let weight=Number(document.getElementById('weight').value);let reps=Number(document.getElementById('reps').value);if(!exercise||!reps){alert('Añade un ejercicio y las repeticiones.');return}data.history.push({name,exercise,weight,reps,date:new Date().toLocaleDateString('es-ES')});data.xp+=100;persist();document.getElementById('exercise').value='';document.getElementById('weight').value='';document.getElementById('reps').value='';alert('¡Entrenamiento guardado! +100 XP')}
+function saveName(){data.name=document.getElementById('playerName').value.trim();persist();alert('Perfil guardado')}
+function showTab(tab){['home','workout','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='workout')render()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
